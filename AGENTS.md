@@ -57,6 +57,7 @@ If a task touches multiple contexts, read `src/docs/context-boundaries.md` and `
 ## Quick Task Routing
 
 - Add or change aggregate behavior -> `domain-model.md`, `ports.md`, `testing.md`.
+- Work with **Installation** context (state machine, boot notification, GPS, finalization) -> read `InstallationProcess` example in `domain-model.md`, review existing `devices.configuration.installation` aggregate and tests.
 - Add or change business calculation/decision policy -> `policy.md`, `domain-model.md`, `testing.md`.
 - Add or change REST write endpoint -> `adapter-http-command.md`, `security.md`, `testing.md`.
 - Add or change REST read endpoint -> `adapter-http-query.md`, `adapter-projection.md`, `testing.md`.

@@ -139,6 +139,35 @@ databaseChangeLog:
                     nullable: false
 
   - changeSet:
+      id: 0006-installation-reads
+      author: matis34
+      changes:
+        - createTable:
+            tableName: installation_reads
+            columns:
+              - column:
+                  name: work_order_id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(255)
+              - column:
+                  name: installer_name
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: timestamp without time zone
+
+  - changeSet:
       id: 0007-device
       author: michal.michaluk
       changes:

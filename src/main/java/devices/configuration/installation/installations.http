@@ -1,0 +1,92 @@
+### Get installation
+GET http://localhost:8080/installations/WO-2024-001
+Accept: application/json
+Authorization: Bearer {{jwt}}
+
+### Self-assign
+PATCH http://localhost:8080/installations/WO-2024-001
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "action": "SELF_ASSIGN"
+}
+
+### Assign device
+PATCH http://localhost:8080/installations/WO-2024-001
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "action": "ASSIGN_DEVICE",
+  "deviceId": "ALF-98262561"
+}
+
+### Assign device - conflict (already assigned to another WO)
+PATCH http://localhost:8080/installations/WO-9999
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "action": "ASSIGN_DEVICE",
+  "deviceId": "ALF-98262561"
+}
+
+### Capture GPS
+PATCH http://localhost:8080/installations/WO-2024-001
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "action": "CAPTURE_GPS",
+  "coordinates": {
+    "latitude": 51.09836221719513,
+    "longitude": 16.931752852309156
+  }
+}
+
+### Post boot notification
+POST http://localhost:8080/installations/WO-2024-001/boot
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "deviceId": "ALF-98262561",
+  "protocol": "IoT16",
+  "vendor": "Alfen BV",
+  "model": "NG920-52506",
+  "serial": "SN-001",
+  "firmware": "v1.0"
+}
+
+### Post boot notification - device mismatch
+POST http://localhost:8080/installations/WO-2024-001/boot
+Content-Type: application/json
+Authorization: Bearer {{jwt}}
+
+{
+  "deviceId": "EVB-P4562137",
+  "protocol": "IoT16",
+  "vendor": "Alfen BV",
+  "model": "NG920-52506",
+  "serial": "SN-001",
+  "firmware": "v1.0"
+}
+
+### Get boot status
+GET http://localhost:8080/installations/WO-2024-001/boot
+Accept: application/json
+Authorization: Bearer {{jwt}}
+
+### Finalize installation
+POST http://localhost:8080/installations/WO-2024-001/finalize
+Authorization: Bearer {{jwt}}
+
+### Finalize - blocked (prerequisites not met)
+POST http://localhost:8080/installations/WO-2024-002/finalize
+Authorization: Bearer {{jwt}}
+
+### List installations
+GET http://localhost:8080/installations?page=0&size=20
+Accept: application/json
+Authorization: Bearer {{jwt}}
